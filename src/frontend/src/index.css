@@ -1,0 +1,244 @@
+@font-face {
+  font-family: "Playfair Display";
+  src: url("/assets/fonts/PlayfairDisplay[wght].woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/assets/fonts/InstrumentSerif-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("/assets/fonts/Fraunces[SOFT,WONK,opsz,wght].woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0.14 0.04 255;
+    --foreground: 0.94 0.03 80;
+    --card: 0.18 0.05 255;
+    --card-foreground: 0.94 0.03 80;
+    --popover: 0.18 0.05 255;
+    --popover-foreground: 0.94 0.03 80;
+    --primary: 0.78 0.16 75;
+    --primary-foreground: 0.12 0.04 255;
+    --secondary: 0.22 0.06 255;
+    --secondary-foreground: 0.9 0.04 80;
+    --muted: 0.2 0.05 260;
+    --muted-foreground: 0.65 0.05 80;
+    --accent: 0.72 0.18 55;
+    --accent-foreground: 0.12 0.04 255;
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.98 0.01 80;
+    --border: 0.3 0.08 255;
+    --input: 0.22 0.06 255;
+    --ring: 0.78 0.16 75;
+    --radius: 0.5rem;
+
+    --gold: 0.78 0.16 75;
+    --gold-light: 0.88 0.12 80;
+    --gold-dark: 0.6 0.14 60;
+    --navy: 0.14 0.04 255;
+    --navy-deep: 0.1 0.05 260;
+    --teal: 0.3 0.09 200;
+  }
+}
+
+* {
+  border-color: oklch(var(--border));
+}
+
+body {
+  background-color: oklch(var(--background));
+  color: oklch(var(--foreground));
+  font-family: "Instrument Serif", "Georgia", serif;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: "Playfair Display", serif;
+}
+
+.font-fraunces {
+  font-family: "Fraunces", serif;
+}
+
+.font-arabic {
+  font-family: "Scheherazade New", "Amiri", "Traditional Arabic",
+    "Arial Unicode MS", serif;
+  direction: rtl;
+  unicode-bidi: embed;
+}
+
+/* Star animation */
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(5deg);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    box-shadow: 0 0 20px oklch(0.78 0.16 75 / 0.3), 0 0 40px
+      oklch(0.78 0.16 75 / 0.15);
+  }
+  50% {
+    box-shadow: 0 0 40px oklch(0.78 0.16 75 / 0.6), 0 0 80px
+      oklch(0.78 0.16 75 / 0.3);
+  }
+}
+
+@keyframes moonGlow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 20px oklch(0.88 0.12 80 / 0.5));
+  }
+  50% {
+    filter: drop-shadow(0 0 40px oklch(0.88 0.12 80 / 0.9));
+  }
+}
+
+@keyframes particleFly {
+  0% {
+    transform: translateY(100vh) translateX(0) scale(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100px) translateX(var(--tx)) scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-twinkle {
+  animation: twinkle var(--duration, 3s) ease-in-out infinite;
+}
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+.animate-shimmer {
+  animation: shimmer 3s linear infinite;
+}
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+.animate-fade-in {
+  animation: fadeIn 1s ease-out forwards;
+}
+.animate-glow {
+  animation: glow 2s ease-in-out infinite;
+}
+.animate-moon-glow {
+  animation: moonGlow 3s ease-in-out infinite;
+}
+.animate-spin-slow {
+  animation: spin-slow 30s linear infinite;
+}
+
+.shimmer-text {
+  background: linear-gradient(
+    90deg,
+    oklch(0.78 0.16 75),
+    oklch(0.92 0.1 85),
+    oklch(0.72 0.18 55),
+    oklch(0.92 0.1 85),
+    oklch(0.78 0.16 75)
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s linear infinite;
+}
+
+.islamic-border {
+  border: 1px solid oklch(0.78 0.16 75 / 0.3);
+  box-shadow: inset 0 0 30px oklch(0.78 0.16 75 / 0.05), 0 0 30px
+    oklch(0.78 0.16 75 / 0.1);
+}
+
+.gold-gradient {
+  background: linear-gradient(
+    135deg,
+    oklch(0.78 0.16 75),
+    oklch(0.6 0.14 60),
+    oklch(0.88 0.12 80)
+  );
+}
+
+.countdown-card {
+  background: oklch(0.18 0.06 255 / 0.7);
+  backdrop-filter: blur(16px);
+  border: 1px solid oklch(0.78 0.16 75 / 0.2);
+}
